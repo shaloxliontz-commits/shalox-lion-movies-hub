@@ -65,9 +65,9 @@ footer{text-align:center;padding:25px;color:#aaa}
 
 <script>
 function changeLanguage(lang) {
-  const selected = lang === "en" ? "en" : "sw";
-  localStorage.setItem("siteLanguage", selected);
-  const sw = selected === "sw";
+  const sw = lang === "sw";
+
+  localStorage.setItem("siteLanguage", lang);
 
   document.querySelector("header p").textContent =
     sw ? "Movies Hub | Ulimwengu wa Burudani" : "Movies Hub | Your Entertainment World";
@@ -84,14 +84,12 @@ function changeLanguage(lang) {
   document.querySelector("#series h2").textContent =
     sw ? "📺 Tamthilia" : "📺 TV Series";
 }
-  
 
-
+const savedLanguage =
   localStorage.getItem("siteLanguage") || "sw";
 
 document.getElementById("language").value = savedLanguage;
 changeLanguage(savedLanguage);
-
 const SUPABASE_URL = "https://ddcnpqwlgwhfmtpfmnpm.supabase.co";
 
 const SUPABASE_KEY =
