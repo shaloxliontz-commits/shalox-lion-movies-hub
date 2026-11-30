@@ -158,44 +158,62 @@ function makeCard(item,isMovie){
  return card;
 }
 
+
 async function start(){
- const status=document.getElementById("status");
- const movieList=document.getElementById("movieList");
- const seriesList=document.getElementById("seriesList");
+  const status = document.getElementById("status");
+  const movieList = document.getElementById("movieList");
+  const seriesList = document.getElementById("seriesList");
 
- try{
-  status.textContent="Inaunganisha na Supabase...";
+  movieList.innerHTML = "";
+  seriesList.innerHTML = "";
 
-  const [movies,series]=await Promise.all([
-   loadContent("movies"),
-   loadContent("series")
-  ]);
+  let movies = [];
+  let series = [];
+  let errors = [];
 
-  movies.forEach(movie=>{
-   movieList.appendChild(makeCard(movie,true));
-  });
+  status.textContent = "Inaunganisha na Supabase...";
 
-  series.forEach(item=>{
-   seriesList.appendChild(makeCard(item,false));
-  });
+  try {
+    movies = await loadContent("movies");
 
-  status.textContent=
-   "Imeunganishwa! Movies: "+movies.length+
-   " | Series: "+series.length;
+    movies.forEach(movie => {
+      movieList.appendChild(makeCard(movie, true));
+    });
 
-  if(!movies.length){
-   movieList.textContent="Hakuna filamu zilizochapishwa.";
+    if (!movies.length) {
+      movieList.textContent = "Hakuna filamu zilizochapishwa.";
+    }
+  } catch(error) {
+    errors.push("Movies: " + error.message);
+    movieList.textContent = "Imeshindwa kupakia Movies.";
+    console.error("Movies error:", error);
   }
 
-  if(!series.length){
-   seriesList.textContent="Hakuna series zilizochapishwa.";
+  try {
+    series = await loadContent("series");
+
+    series.forEach(item => {
+      seriesList.appendChild(makeCard(item, false));
+    });
+
+    if (!series.length) {
+      seriesList.textContent = "Hakuna Series zilizochapishwa.";
+    }
+  } catch(error) {
+    errors.push("Series: " + error.message);
+    seriesList.textContent = "Imeshindwa kupakia Series.";
+    console.error("Series error:", error);
   }
 
- }catch(error){
-  status.textContent="Tatizo: "+error.message;
-  console.error(error);
- }
+  if (errors.length) {
+    status.textContent = errors.join(" | ");
+  } else {
+    status.textContent =
+      "Imeunganishwa! Movies: " + movies.length +
+      " | Series: " + series.length;
+  }
 }
+  
 
 start();
 </script>
