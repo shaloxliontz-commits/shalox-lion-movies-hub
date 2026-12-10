@@ -44,7 +44,20 @@ footer{text-align:center;padding:25px;color:#aaa}
     <option value="en">English</option>
   </select>
 </div>
-<main>
+<section id="customerAuth" class="notice">
+  <h2>Customer Account</h2>
+
+  <input id="customerEmail" type="email" placeholder="Email address">
+
+  <input id="customerPassword" type="password" placeholder="Password">
+
+  <button onclick="customerRegister()">Create Account</button>
+  <button onclick="customerLogin()">Login</button>
+  <button onclick="customerLogout()">Logout</button>
+
+  <p id="customerStatus"></p>
+</section>
+  <main>
 <div class="notice" id="status">Inaunganisha...</div>
 
 <section id="movies">
@@ -62,8 +75,8 @@ footer{text-align:center;padding:25px;color:#aaa}
 <p>Movie Reviews, Ratings & Trailers</p>
 <p>© Shalox Lion Movies Hub</p>
 </footer>
-
-<script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script>
 function changeLanguage(lang) {
   const sw = lang === "sw";
 
@@ -94,7 +107,47 @@ const SUPABASE_URL = "https://ddcnpqwlgwhfmtpfmnpm.supabase.co";
 
 const SUPABASE_KEY =
 "sb_publishable_sPzS56wEqJEtag_21ls_4g_Uj8NwOGS";
+const authClient = window.supabase.createClient(
+  SUPABASE_URL,
+  SUPABASE_KEY
+);
 
+async function customerRegister() {
+  const email = document.getElementById("customerEmail").value.trim();
+  const password = document.getElementById("customerPassword").value;
+  const status = document.getElementById("customerStatus");
+
+  const { error } = await authClient.auth.signUp({
+    email,
+    password
+  });
+
+  status.textContent = error
+    ? error.message
+    : "Account created. Check your email for confirmation.";
+}
+
+async function customerLogin() {
+  const email = document.getElementById("customerEmail").value.trim();
+  const password = document.getElementById("customerPassword").value;
+  const status = document.getElementById("customerStatus");
+
+  const { error } = await authClient.auth.signInWithPassword({
+    email,
+    password
+  });
+
+  status.textContent = error
+    ? error.message
+    : "Login successful!";
+}
+
+async function customerLogout() {
+  const { error } = await authClient.auth.signOut();
+
+  document.getElementById("customerStatus").textContent =
+    error ? error.message : "Logged out successfully.";
+}
 async function loadContent(table){
  const response = await fetch(
   `${SUPABASE_URL}/rest/v1/${table}?select=*&is_published=eq.true&order=created_at.desc`,
