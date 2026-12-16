@@ -157,7 +157,53 @@ async function customerLogout() {
   document.getElementById("customerStatus").textContent =
     error ? error.message : "Logged out successfully.";
 }
-async function loadContent(table){
+async function updateMyAccount(session) {
+  const section = document.getElementById("myAccount");
+  const email = document.getElementById("accountEmail");
+  const purchases = document.getElementById("myPurchases");
+
+  if (!session) {
+    section.style.display = "none";
+    return;
+  }
+
+  section.style.display = "block";
+  email.textContent = "Email: " + session.user.email;
+  purchases.textContent = "Inapakia manunuzi...";
+
+  const { data, error } = await authClient
+    .from("orders")
+    .select("content_type,content_id,amount_tsh,status,created_at")
+    .order("created_at", { ascending: false });
+
+  if (error) {
+    purchases.textContent = "Imeshindwa kupakia manunuzi.";
+    return;
+  }
+
+  purchases.innerHTML = "";
+
+  if (!data.length) {
+    purchases.textContent = "Bado hakuna manunuzi yaliyorekodiwa.";
+    return;
+  }
+
+  data.forEach(order => {
+    const item = document.createElement("p");
+    item.textContent =
+      order.content_type + " | " +
+      order.content_id + " | TSh " +
+      order.amount_tsh + " | " +
+      order.status;
+
+    purchases.appendChild(item);
+  });
+}
+
+authClient.auth.onAuthStateChange((event, session) => {
+  setTimeout(() => updateMyAccount(session), 0);
+});
+    async function loadContent(table){
  const response = await fetch(
   `${SUPABASE_URL}/rest/v1/${table}?select=*&is_published=eq.true&order=created_at.desc`,
   {
