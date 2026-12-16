@@ -177,7 +177,7 @@ async function updateMyAccount(session) {
     .order("created_at", { ascending: false });
 
   if (error) {
-    purchases.textContent = "Imeshindwa kupakia manunuzi.";
+    purchases.textContent = "Hitilafu: " + error.message;
     return;
   }
 
