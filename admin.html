@@ -28,6 +28,8 @@ button{background:#16a085;color:white;border:0;font-weight:bold}
 <h2>Add Movie</h2>
 <input id="title" placeholder="Movie name">
 <textarea id="description" placeholder="Description"></textarea>
+ <input id="genre" placeholder="Genre: Action, Comedy, Drama">
+<input id="officialRating" type="number" min="0" max="10" step="0.1" placeholder="Official Rating (0–10)">
 <input id="posterFile" type="file" accept="image/*">
 <input id="price" type="number" placeholder="Price TZS" value="300">
 <input id="videoFile" type="file" accept="video/*">
@@ -120,6 +122,8 @@ async function addMovie(){
   const {error} = await db.from("movies").insert({
    title: title,
    description: document.getElementById("description").value,
+   genre: document.getElementById("genre").value,
+official_rating: Number(document.getElementById("officialRating").value) || null,
    poster_url: posterUrl,
    price_tsh: Number(document.getElementById("price").value),
    video_ref: videoUrl,
