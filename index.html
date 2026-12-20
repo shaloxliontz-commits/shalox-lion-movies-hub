@@ -249,6 +249,17 @@ function makeCard(item,isMovie){
    Number(item.price_tsh || 0).toLocaleString("en-US");
   card.appendChild(price);
 
+   if(item.genre){
+  const genre=document.createElement("p");
+  genre.textContent="Genre: "+item.genre;
+  card.appendChild(genre);
+}
+
+if(item.official_rating){
+  const rating=document.createElement("p");
+  rating.textContent="⭐ Official Rating: "+item.official_rating+"/10";
+  card.appendChild(rating);
+}
   if(item.video_ref){
    const video=document.createElement("video");
    video.src=item.video_ref;
