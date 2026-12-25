@@ -94,8 +94,12 @@ async function addMovie(){
 
   result.textContent = "Uploading files...";
 
-  const posterPath = "posters/" + Date.now() + "-" + posterFile.name;
-  const videoPath = "videos/" + Date.now() + "-" + videoFile.name;
+  const safePosterName = posterFile.name.replace(/[^a-zA-Z0-9._-]/g, "_");
+const safeVideoName = videoFile.name.replace(/[^a-zA-Z0-9._-]/g, "_");
+const stamp = Date.now();
+
+const posterPath = "posters/" + stamp + "-" + safePosterName;
+const videoPath = "videos/" + stamp + "-" + safeVideoName;
 
   const {error: posterError} = await db.storage
    .from("movie-files").upload(posterPath, posterFile);
