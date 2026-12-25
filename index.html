@@ -277,6 +277,14 @@ if(item.official_rating){
    video.preload="metadata";
    video.playsInline=true;
    card.appendChild(video);
+    const downloadBtn = document.createElement("a");
+downloadBtn.href = item.video_ref;
+downloadBtn.target = "_blank";
+downloadBtn.rel = "noopener noreferrer";
+downloadBtn.download = "";
+downloadBtn.textContent = "⬇ DOWNLOAD MOVIE";
+downloadBtn.style.cssText = "display:block;text-align:center;background:#16a085;color:white;padding:12px;margin:12px 10px;border-radius:8px;text-decoration:none;font-weight:bold;";
+card.appendChild(downloadBtn);
   }else{
    const msg=document.createElement("p");
    msg.textContent="Video haipatikani.";
