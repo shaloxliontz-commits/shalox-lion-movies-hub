@@ -88,7 +88,7 @@ async function addMovie(){
   const title = document.getElementById("title").value.trim();
   const posterFile = document.getElementById("posterFile").files[0];
   const videoFile = document.getElementById("videoFile").files[0];
-
+const subtitleFile = document.getElementById("subtitleFile").files[0];
   if(!title || !posterFile || !videoFile){
    result.textContent = "Enter movie name and choose poster and video.";
    return;
@@ -102,7 +102,7 @@ const stamp = Date.now();
 
 const posterPath = "posters/" + stamp + "-" + safePosterName;
 const videoPath = "videos/" + stamp + "-" + safeVideoName;
-
+let subtitleUrl = null;
   const {error: posterError} = await db.storage
    .from("movie-files").upload(posterPath, posterFile);
 
@@ -118,7 +118,35 @@ const videoPath = "videos/" + stamp + "-" + safeVideoName;
    result.textContent = videoError.message;
    return;
   }
+if(subtitleFile){
+ const srtText = await subtitleFile.text();
 
+ const vttText = "WEBVTT\n\n" +
+  srtText.replace(/\r/g, "")
+  .replace(/(\d{2}:\d{2}:\d{2}),(\d{3})/g, "$1.$2");
+
+ const subtitleBlob = new Blob([vttText], {
+  type: "text/vtt"
+ });
+
+ const subtitlePath = "subtitles/" + stamp + "-" +
+  safeVideoName.replace(/\.[^.]+$/, "") + ".vtt";
+
+video_ref: videoUrl,
+subtitle_url: subtitleUrl,
+is_published: false 
+  .upload(subtitlePath, subtitleBlob, {
+   contentType: "text/vtt"
+  });
+
+ if(subtitleError){
+  result.textContent = subtitleError.message;
+  return;
+ }
+
+ subtitleUrl = db.storage.from("movie-files")
+  .getPublicUrl(subtitlePath).data.publicUrl;
+}
   const posterUrl = db.storage.from("movie-files")
    .getPublicUrl(posterPath).data.publicUrl;
 
