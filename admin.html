@@ -118,6 +118,7 @@ let subtitleUrl = null;
    result.textContent = videoError.message;
    return;
   }
+
 if(subtitleFile){
  const srtText = await subtitleFile.text();
 
@@ -132,9 +133,8 @@ if(subtitleFile){
  const subtitlePath = "subtitles/" + stamp + "-" +
   safeVideoName.replace(/\.[^.]+$/, "") + ".vtt";
 
-video_ref: videoUrl,
-subtitle_url: subtitleUrl,
-is_published: false 
+ const {error: subtitleError} = await db.storage
+  .from("movie-files")
   .upload(subtitlePath, subtitleBlob, {
    contentType: "text/vtt"
   });
@@ -147,6 +147,7 @@ is_published: false
  subtitleUrl = db.storage.from("movie-files")
   .getPublicUrl(subtitlePath).data.publicUrl;
 }
+
   const posterUrl = db.storage.from("movie-files")
    .getPublicUrl(posterPath).data.publicUrl;
 
@@ -160,9 +161,9 @@ is_published: false
 official_rating: Number(document.getElementById("officialRating").value) || null,
    poster_url: posterUrl,
    price_tsh: Number(document.getElementById("price").value),
-   video_ref: videoUrl,
-   is_published: false
-  });
+video_ref: videoUrl,
+subtitle_url: subtitleUrl,
+is_published: false   
 
   result.textContent = error ? error.message : "Movie uploaded successfully!";
 
