@@ -276,6 +276,15 @@ if(item.official_rating){
    video.controls=true;
    video.preload="metadata";
    video.playsInline=true;
+    if(item.subtitle_url){
+ const track=document.createElement("track");
+ track.kind="subtitles";
+ track.label="Kiswahili";
+ track.srclang="sw";
+ track.src=item.subtitle_url;
+ track.default=true;
+ video.appendChild(track);
+    }
    card.appendChild(video);
     const downloadBtn = document.createElement("a");
 downloadBtn.href = item.video_ref;
