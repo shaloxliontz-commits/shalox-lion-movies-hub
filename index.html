@@ -58,13 +58,31 @@ main {
 h2 {
   color: #ed2029;
 }
-
 .grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(145px, 1fr));
-  gap: 15px;
+  display: flex;
+  gap: 14px;
+  overflow-x: auto;
+  padding: 5px 0 15px;
+  scroll-snap-type: x mandatory;
 }
 
+.grid .card {
+  flex: 0 0 175px;
+  min-width: 175px;
+  scroll-snap-align: start;
+}
+
+.grid .card img {
+  height: 220px;
+  object-fit: cover;
+}
+
+.grid .card p {
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
 .card {
   background: #17191f;
   border: 1px solid #292b32;
